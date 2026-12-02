@@ -1,56 +1,70 @@
 @echo off
-chcp 65001 >nul
-setlocal
+setlocal EnableDelayedExpansion
+title Ether 2050 - Instalador da correcao (Direct3D 12)
 
-echo ============================================================
-echo   Ether 2050 - Correcao de Crash Vulkan (Direct3D 12)
-echo ============================================================
+set "SCRIPT_DIR=%~dp0"
+set "GAME_DIR=%LOCALAPPDATA%\Programs\Ether 2050\game"
+
+echo ==============================================
+echo   Ether 2050 - Instalador da correcao
+echo ==============================================
 echo.
 
-set "GAME_DIR=%LOCALAPPDATA%\Programs\Ether 2050\game"
-set "SRC_FILE=%~dp0override.cfg"
-
-if not exist "%SRC_FILE%" (
-    echo [ERRO] Arquivo override.cfg nao encontrado na mesma pasta deste script.
-    echo Extraia todo o conteudo do ZIP antes de executar o instalador.
+rem --- Verifica se o override.cfg esta ao lado do script ---
+if not exist "%SCRIPT_DIR%override.cfg" (
+    echo [ERRO] O arquivo override.cfg nao foi encontrado nesta pasta.
+    echo        Extraia o pacote completo e execute o instalador de dentro dele.
     echo.
     pause
     exit /b 1
 )
 
-if not exist "%GAME_DIR%\Ether2050.exe" (
-    echo Nao encontrei o jogo no caminho padrao:
-    echo   %GAME_DIR%
+rem --- Procura o jogo na pasta padrao ---
+if exist "!GAME_DIR!\Ether2050.exe" (
+    echo Jogo encontrado em:
+    echo   !GAME_DIR!
+) else (
+    echo Nao encontrei o jogo na pasta padrao:
+    echo   !GAME_DIR!
     echo.
-    set /p "GAME_DIR=Cole o caminho completo da pasta 'game' onde esta o Ether2050.exe: "
+    echo Cole o caminho da pasta "game" onde fica o Ether2050.exe
+    set /p "GAME_DIR=Caminho: "
+    set "GAME_DIR=!GAME_DIR:"=!"
+    if "!GAME_DIR:~-1!"=="\" set "GAME_DIR=!GAME_DIR:~0,-1!"
 )
 
-if not exist "%GAME_DIR%\Ether2050.exe" (
+if not exist "!GAME_DIR!\Ether2050.exe" (
     echo.
-    echo [ERRO] Ether2050.exe nao foi encontrado em:
-    echo   %GAME_DIR%
-    echo Verifique o caminho e tente novamente.
+    echo [ERRO] Ether2050.exe nao encontrado em:
+    echo        !GAME_DIR!
     echo.
     pause
     exit /b 1
 )
 
-copy /Y "%SRC_FILE%" "%GAME_DIR%\override.cfg" >nul
+rem --- Copia o override.cfg ---
+echo.
+echo Copiando override.cfg...
+copy /Y "%SCRIPT_DIR%override.cfg" "!GAME_DIR!\override.cfg" >nul
+
 if errorlevel 1 (
-    echo.
-    echo [ERRO] Nao foi possivel copiar override.cfg para:
-    echo   %GAME_DIR%
-    echo Tente copiar o arquivo override.cfg manualmente.
+    echo [ERRO] Falha ao copiar o arquivo. Tente executar como administrador.
     echo.
     pause
     exit /b 1
 )
 
-echo [OK] Correcao instalada com sucesso em:
-echo   %GAME_DIR%\override.cfg
+echo.
+echo [OK] Correcao instalada com sucesso
 echo.
 echo Agora abra o Ether 2050 normalmente pelo Launcher.
-echo (A primeira abertura pode levar alguns segundos extras para gerar o cache D3D12.)
+echo Obs: na primeira vez em Direct3D 12, o carregamento pode demorar
+echo alguns segundos extras enquanto o cache de shaders e gerado.
+echo.
+echo Para confirmar, abra o log apos rodar o jogo uma vez:
+echo   %%APPDATA%%\Godot\app_userdata\Ether 2050\logs\godot.log
+echo Deve aparecer nas primeiras linhas: D3D12 12_0 - Forward+
 echo.
 pause
+endlocal
 exit /b 0
