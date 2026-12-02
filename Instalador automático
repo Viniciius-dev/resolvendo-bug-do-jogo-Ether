@@ -1,0 +1,55 @@
+# Correção do bug do Ether 2050 (Direct3D 12)
+
+Correção para fazer o **Ether 2050** rodar em **Direct3D 12 (Forward+)** através de um arquivo `override.cfg`.
+
+## Conteúdo do pacote
+
+```text
+.
+├── instalar-correcao.bat   # Instalador automático
+├── override.cfg            # Arquivo de configuração da correção
+└── README.md
+```
+
+## Como instalar a correção
+
+### Método 1 — Instalador automático (recomendado)
+
+1. Dentro da pasta extraída, dê um **duplo clique** em **`instalar-correcao.bat`**.
+2. Ele vai procurar o jogo automaticamente na pasta padrão:
+   `%LOCALAPPDATA%\Programs\Ether 2050\game\`
+   *(Se o seu jogo estiver instalado em outro local, o script pedirá para você colar o caminho da pasta `game` onde fica o `Ether2050.exe`.)*
+3. Quando aparecer **`[OK] Correcao instalada com sucesso`**, feche a janela e abra o **Ether 2050** normalmente pelo Launcher.
+
+> **Observação:** Na primeira vez que você abrir o jogo em Direct3D 12, o carregamento inicial pode demorar alguns segundos extras enquanto o cache de shaders é gerado.
+
+### Método 2 — Instalação manual
+
+1. Abra o Explorador de Arquivos e cole este caminho na barra de endereço:
+
+   ```text
+   %LOCALAPPDATA%\Programs\Ether 2050\game
+   ```
+
+2. Copie o arquivo `override.cfg` desta pasta para dentro da pasta `game` (ao lado do `Ether2050.exe`).
+3. Abra o jogo normalmente pelo Launcher.
+
+## Como confirmar se a correção está ativa
+
+Após abrir o jogo uma vez, abra o log em:
+
+```text
+%APPDATA%\Godot\app_userdata\Ether 2050\logs\godot.log
+```
+
+Nas primeiras linhas deve aparecer algo como:
+
+```text
+D3D12 12_0 - Forward+ - Using Device #0: AMD - AMD Radeon(TM) Graphics
+```
+
+Se aparecer `D3D12 12_0 - Forward+`, a correção está funcionando.
+
+## Problemas ao copiar o arquivo?
+
+Execute o `instalar-correcao.bat` como **administrador** (botão direito > *Executar como administrador*).
