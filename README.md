@@ -33,9 +33,8 @@ Correção comunitária para o fechamento repentino (**crash**) do **Ether 2050*
 
 ### Opção B — Baixar via Git (terminal)
 ```bash
-git clone https://github.com/SEU-USUARIO/SEU-REPOSITORIO.git
-```
-*(Substitua pela URL real do seu repositório após publicar no GitHub.)*
+git clone https://github.com/Viniciius-dev/resolvendo-bug-do-jogo-Ether
+``
 
 ---
 
